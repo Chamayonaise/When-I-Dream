@@ -22,5 +22,13 @@ window.FALLBACK_WORDS = [
   'panda','parachute','passeport','pinceau','plume','potion','poupée','puzzle','quai','raquette',
   'ruche','sandale','savon','sifflet','squelette','statue','tapis','télescope','tente','toupie',
   'trampoline','tracteur','vague','ventilateur','village','yaourt','zoo','épée','bijou','bonhomme de neige',
-  'arrosoir','casserole','chameau','échiquier','escargot','flûte','hippopotame','momie','parfum','sorbet'
+  'arrosoir','casserole','chameau','échiquier','escargot','flûte','hippopotame','momie','parfum','sorbet',
+  'chaudron','baguette magique','lutin','ogre','yéti','sorcier','mammouth','chouette','pélican','paon',
+  'koala','lama','tipi','boomerang','lasso','kayak','catapulte','tornade','bulle',
+  'castor','caméléon','paresseux','gorille','marmotte','pharaon','viking','ninja','cowboy','funambule',
+  'trottinette','brouette','pistolet','cape','lampadaire','menhir',
+  'chauve-souris','taupe','homard','bison','plombier','détective','explorateur','acrobate','samouraï','bûcheron',
+  'iceberg','avalanche','jungle','cocotier','trèfle','scaphandre','totem','skateboard',
+  'sanglier','cigogne','scorpion','libellule','limace','dentiste','facteur','espion','plongeur','capitaine',
+  'crêpe','gaufre','popcorn','jumelles','tuba','falaise'
 ];

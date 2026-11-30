@@ -1,4 +1,4 @@
-// Liste de mots du jeu : dictionnaire pour enfants de motsaleatoires.com (557 mots).
+// Liste de mots du jeu (557 mots), fusionnée avec words-fallback.js (doublons retirés au chargement).
 window.WORDS = [
   'abeille','agneau','agrafes','aigle','aiguille','ami','ananas','animal','antenne','aquarium',
   'araignée','arbre','arc','argent','armoire','armure','arrosoir','aspirateur','asseoir','assiette',
