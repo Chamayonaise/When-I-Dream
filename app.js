@@ -151,12 +151,12 @@ function go(screen) {
 /* ---------- Mots (pioche mélangée, sans remise) ---------- */
 // Une seule pioche pour toutes les parties, gardée en mémoire du téléphone : la liste est
 // mélangée au hasard puis piochée jusqu'au bout, d'une partie à l'autre. Aucun mot ne revient
-// avant que les 634 aient tous été joués ; alors seulement on remélange.
+// avant que tous les mots aient été joués ; alors seulement on remélange.
 const PILE_KEY = 'songes.pile.v1';
 let PILE = null;
-// Fusion des deux listes (words.js + words-fallback.js), sans doublon
+// Liste des mots (words.js), normalisée et sans doublon
 function allWords() {
-  const lists = [...(window.WORDS || []), ...(window.FALLBACK_WORDS || [])];
+  const lists = window.WORDS || [];
   return [...new Set(lists.map((w) => String(w).trim().toLowerCase()).filter(Boolean))];
 }
 function newDeck(exclude = []) {
