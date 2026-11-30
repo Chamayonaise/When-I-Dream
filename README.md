@@ -22,7 +22,7 @@ Les règles complètes sont accessibles dans l'application.
 ## Technique
 
 - Site 100 % statique (HTML / CSS / JS, aucune dépendance ni build) — hébergé sur GitHub Pages.
-- 636 mots simples : `words.js` (dictionnaire pour enfants de [motsaleatoires.com](https://www.motsaleatoires.com)) fusionné avec `words-fallback.js` (liste maison), doublons retirés. Chaque partie mélange toute la liste au hasard (Fisher-Yates + `crypto.getRandomValues`) et pioche sans remise — aucun mot répété dans une partie, ordre différent à chaque partie, fonctionne hors ligne.
+- 634 mots simples : `words.js` (dictionnaire pour enfants de [motsaleatoires.com](https://www.motsaleatoires.com)) fusionné avec `words-fallback.js` (liste maison), doublons retirés. La liste est mélangée au hasard (Fisher-Yates + `crypto.getRandomValues`) en une pioche unique, conservée sur le téléphone d’une partie à l’autre : aucun mot ne revient avant que les 634 aient été joués, puis on remélange. Fonctionne hors ligne.
 - Partie sauvegardée dans le navigateur (`localStorage`) : on peut recharger la page sans perdre les scores.
 - Écran maintenu allumé pendant la partie (Wake Lock API) ; installable sur l'écran d'accueil.
 

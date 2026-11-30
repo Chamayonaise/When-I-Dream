@@ -1,4 +1,4 @@
-// Liste de mots du jeu : dictionnaire pour enfants de motsaleatoires.com (559 mots).
+// Liste de mots du jeu : dictionnaire pour enfants de motsaleatoires.com (557 mots).
 window.WORDS = [
   'abeille','agneau','agrafes','aigle','aiguille','ami','ananas','animal','antenne','aquarium',
   'araignée','arbre','arc','argent','armoire','armure','arrosoir','aspirateur','asseoir','assiette',
@@ -14,7 +14,7 @@ window.WORDS = [
   'chariot','chat','chaussette','chaussons','chaussure','chemin','cheminée','chemise','chenille','cheval',
   'cheveux','chien','chocolat','chou','château','chèvre','cible','ciel','cintre','cinéma',
   'ciseaux','citron','citrouille','cloche','clou','clown','clé','coccinelle','cochon','coiffeur',
-  'colibri','colle','colline','coquillage','corail','corbeau','corbeille','corde','corne','cou',
+  'colle','colline','coquillage','corail','corbeau','corbeille','corde','corne','cou',
   'coucou','coude','couette','couloir','courgette','courir','couronne','coussin','couteau','couvercle',
   'couverts','couverture','crabe','crapaud','crayon','crayons','crocodile','cuisine','cuisinier','cuisse',
   'culotte','dauphin','dent','devoir','doigt','domino','dormir','drapeau','dromadaire','drone',
@@ -25,7 +25,7 @@ window.WORDS = [
   'genouillère','gilet','girafe','girouette','glace','gomme','gourde','grand-mère','grand-père','grenade',
   'grenier','grenouille','grue','guirlande','guitare','guépard','hamburger','hamster','haricot','harmonica',
   'harpe','herbe','hibou','hippocampe','hippopotame','hirondelle','hiver','homme','horloge','hublot',
-  'hélicoptère','héros','iguane','immeuble','jambe','jardin','joue','jouer','jouets','journal',
+  'hélicoptère','héros','immeuble','jambe','jardin','joue','jouer','jouets','journal',
   'jupe','jus','kiwi','lait','laitue','lampe','lampion','langue','lanterne','lapin',
   'lavabo','lion','lire','lit','livre','loup','loupe','lune','lunettes','lézard',
   'macaronis','magasin','magazine','magicien','maillot de bain','main','mairie','maison','maman','manchot',

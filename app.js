@@ -149,8 +149,11 @@ function go(screen) {
 }
 
 /* ---------- Mots (pioche mélangée, sans remise) ---------- */
-// Chaque partie mélange toute la liste au hasard puis pioche dedans : aucun mot ne revient
-// dans une même partie, et l'ordre est retiré à neuf à chaque nouvelle partie.
+// Une seule pioche pour toutes les parties, gardée en mémoire du téléphone : la liste est
+// mélangée au hasard puis piochée jusqu'au bout, d'une partie à l'autre. Aucun mot ne revient
+// avant que les 634 aient tous été joués ; alors seulement on remélange.
+const PILE_KEY = 'songes.pile.v1';
+let PILE = null;
 // Fusion des deux listes (words.js + words-fallback.js), sans doublon
 function allWords() {
   const lists = [...(window.WORDS || []), ...(window.FALLBACK_WORDS || [])];
@@ -160,14 +163,28 @@ function newDeck(exclude = []) {
   const ex = new Set(exclude);
   return shuffle(allWords().filter((w) => !ex.has(w)));
 }
+function pile() {
+  if (!PILE) {
+    const valid = new Set(allWords());
+    const saved = store.get(PILE_KEY);
+    PILE = Array.isArray(saved) ? saved.filter((w) => valid.has(w)) : [];
+  }
+  return PILE;
+}
+function savePile() { store.set(PILE_KEY, PILE); }
 function drawWord() {
   const g = S.game;
-  // Sauvegarde d'une ancienne version (file de l'API) : on reconstruit la pioche
-  if (!Array.isArray(g.deck)) { g.deck = newDeck(g.used || []); delete g.queue; delete g.online; }
   if (!Array.isArray(g.used)) g.used = [];
-  // Liste entièrement épuisée (très longue partie) : on remélange tout
-  if (!g.deck.length) g.deck = newDeck(g.night?.word ? [g.night.word.name] : []);
-  const name = g.deck.pop();
+  // Sauvegarde d'une ancienne version (pioche propre à la partie) : elle devient la pioche commune
+  if (Array.isArray(g.deck) && !pile().length) PILE = g.deck.slice();
+  delete g.deck; delete g.queue; delete g.online;
+  // Pioche épuisée : on remélange, sans les mots déjà sortis dans cette partie
+  if (!pile().length) {
+    PILE = newDeck(g.used);
+    if (!PILE.length) PILE = newDeck(g.night?.word ? [g.night.word.name] : []);
+  }
+  const name = PILE.pop();
+  savePile();
   g.used.push(name);
   return { name };
 }
@@ -175,7 +192,8 @@ function unuse(word) {
   const g = S.game;
   const i = g.used.lastIndexOf(word.name);
   if (i >= 0) g.used.splice(i, 1);
-  g.deck.push(word.name); // remis sur le dessus : c'est le prochain mot pioché
+  pile().push(word.name); // remis sur le dessus : c'est le prochain mot pioché
+  savePile();
 }
 
 /* ---------- Logique de partie ---------- */
@@ -210,7 +228,7 @@ function startGame() {
     distrib,
     dreamer: 0, roles: {}, discarded: null,
     revealOrder: [], revealPos: 0, revealShown: false,
-    deck: newDeck(), used: [],
+    used: [],
     night: null, day: null, history: [],
   };
   unlockAudio();
