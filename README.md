@@ -22,7 +22,7 @@ Les règles complètes sont accessibles dans l'application.
 ## Technique
 
 - Site 100 % statique (HTML / CSS / JS, aucune dépendance ni build) — hébergé sur GitHub Pages.
-- 696 mots simples, issus de ma propre liste (`words.js`). La liste est mélangée au hasard (Fisher-Yates + `crypto.getRandomValues`) en une pioche unique, conservée sur le téléphone d’une partie à l’autre : aucun mot ne revient avant que les 696 aient été joués, puis on remélange. Fonctionne hors ligne.
+- 883 mots simples, issus de ma propre liste (`words.js`). La liste est mélangée au hasard (Fisher-Yates + `crypto.getRandomValues`) en une pioche unique, conservée sur le téléphone d’une partie à l’autre : aucun mot ne revient avant que les 883 aient été joués, puis on remélange. Fonctionne hors ligne.
 - Partie sauvegardée dans le navigateur (`localStorage`) : on peut recharger la page sans perdre les scores.
 - Écran maintenu allumé pendant la partie (Wake Lock API) ; installable sur l'écran d'accueil.
 
